@@ -41,11 +41,20 @@ if SKILL.exists():
     check(50 <= len(desc) <= 1024, f"SKILL.md description length {len(desc)} not in 50..1024")
     lines = body.count("\n")
     check(lines <= 500, f"SKILL.md body is {lines} lines; keep it under 500")
-    check("$ARGUMENTS" in body, "SKILL.md must reference $ARGUMENTS")
+    # Portability: the skill text must not depend on one vendor's runtime
+    skill_text = "\n".join(p.read_text(encoding="utf-8") for p in [SKILL, *(SKILL_DIR / "references").glob("*.md")])
+    for token in ("$ARGUMENTS", "${CLAUDE", "subagent", "Claude", "slash command"):
+        check(token not in skill_text, f"skill text contains platform-specific term {token!r}")
+    check(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", fm.get("name", "")) and len(fm.get("name", "")) <= 64,
+          "SKILL.md name must be lowercase letters, digits and single hyphens, at most 64 chars")
+    check(fm.get("name") == SKILL_DIR.name, "SKILL.md name must equal its directory name")
+    allowed = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+    extra = set(fm) - allowed
+    check(not extra, f"SKILL.md frontmatter has fields outside the Agent Skills spec: {sorted(extra)}")
 
     # Every references/ or scripts/ path mentioned anywhere in the skill must exist
     for md in [SKILL, *sorted((SKILL_DIR / "references").glob("*.md"))]:
-        for ref in set(re.findall(r"`((?:references|scripts)/[\w./-]+)`", md.read_text(encoding="utf-8"))):
+        for ref in set(re.findall(r"`((?:references|scripts)/[\w/-]+\.\w+)`", md.read_text(encoding="utf-8"))):
             ref = ref.split(" ")[0]
             check((SKILL_DIR / ref).exists(), f"{md.name} points at missing file {ref}")
 
@@ -76,8 +85,12 @@ try:
 except Exception as e:  # noqa: BLE001
     errors.append(f"marketplace.json: {e}")
 
+# Single-file bundle is current
+r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_bundle.py"), "--check"], capture_output=True, text=True)
+check(r.returncode == 0, r.stdout.strip() or r.stderr.strip())
+
 # Scripts parse
-for sh in sorted((SKILL_DIR / "scripts").glob("*.sh")):
+for sh in [*sorted((SKILL_DIR / "scripts").glob("*.sh")), *sorted(ROOT.glob("*.sh"))]:
     r = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
     check(r.returncode == 0, f"{sh.name}: {r.stderr.strip()}")
 
