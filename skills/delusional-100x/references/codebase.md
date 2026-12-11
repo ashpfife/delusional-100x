@@ -4,7 +4,7 @@ Default split: 80% artifact / 20% field. Shift toward the field for a design doc
 
 ## Fact sheet
 
-Run `bash scripts/fact_sheet.sh <repo-path>` from this skill's directory for the baseline numbers (its test and marker counts are filename and text heuristics; verify any you rely on), then add what matters for the target:
+If you can run shell commands, run `bash scripts/fact_sheet.sh <repo-path>` (the script is in this skill's directory; it needs only bash, awk, grep and find) for the baseline numbers (its test and marker counts are filename and text heuristics; verify any you rely on), then add what matters for the target:
 
 - Size and shape: lines by language, largest files, module count, dependency count.
 - Churn: files changed most often; files that change together.
@@ -16,7 +16,7 @@ Run `bash scripts/fact_sheet.sh <repo-path>` from this skill's directory for the
 - Dead weight: unreferenced files, exports nobody imports, feature flags never flipped, dependencies imported once.
 - Field (the 20%): how the best existing system solves this problem; whether a library, language feature or managed service already does the job.
 
-Scale to size: for a repo under ~2k lines of its own source, read all of it. For large repos, measure first and read only what the numbers point at; use subagents to sweep at `deep`.
+Scale to size: for a repo under ~2k lines of its own source, read all of it. For large repos, measure first and read only what the numbers point at; at `deep`, split the sweep across parallel agents if you can start them.
 
 ## Lenses, translated
 
