@@ -17,7 +17,7 @@ You are helping the user pursue improvements that sound impossible at first: 100
 - If the target lives in a project directory and `.delusional/ledger.md` exists there, read it. Do not re-propose ideas marked `rejected` or `done`; build on ones marked `validated`. If the target is a bare idea with no directory of its own, there is no ledger to read or write on disk; ignore the working directory.
 - Note anything time-sensitive (a deadline, a season, a funding window, a release): it changes which experiments are feasible now.
 
-## 2. Triage (state it in the output, 3 lines)
+## 2. Triage (state it as the first line of the output)
 
 **Type** - pick the closest playbook and read it now. For a hybrid, read both: the primary one is the domain where being wrong would kill the project (an app whose core claim is a scientific question is research first). Take the more field-heavy of the two default splits, the primary playbook's fact sheet, and the attack questions of both.
 
@@ -66,7 +66,7 @@ Rules:
 - If the artifact does not exist yet (nothing built, no data), record that in one line and move on; do not invent details to fill the artifact side.
 - In a specialised field, first map it: the current state of the art, the standard methods, the known dead ends and *why* they died, the open problems, and who would be the toughest reviewer. An idea that is new to you is not thereby new to the field; check before calling anything novel.
 - State plainly what you cannot judge. "This needs a structural biologist to confirm X" is a useful output; false confidence is not.
-- If you cannot search or run anything, say so and mark the affected facts `[assumed]`.
+- If you cannot search or run anything, say so and mark the affected facts `[assumed]`. A search that finds nothing is not evidence of absence: put the question under "what I could not judge".
 
 ## 4. Generate across five lenses
 
@@ -97,6 +97,8 @@ Top 3-5 by leverage: impact x probability it survives contact with reality / eff
 Take the top idea one step toward proven in this same run, unless the user said only to brainstorm. At `quick`, do only what takes seconds (a calculation, one lookup) and design the rest.
 
 - Run the first experiment yourself when it is reversible and contained: a benchmark, a prototype on a scratch branch or in a scratch directory, a back-of-envelope calculation, a power analysis, a simulation, a targeted literature check, a count over the user's own data.
+- Work on a scratch branch if the target is a git repository, and on a copy in a scratch directory if it is not. Installing dependencies is fine in that branch or copy only. Record where the prototype lives in the ledger note; if that place is temporary, say so.
+- If the experiment kills the idea, mark it refuted, say what killed it, and name the runner-up as the new first pick.
 - Never run, only design: anything that touches the user's working files without a branch, production systems, money, messages to other people, human or animal subjects, or hazardous materials.
 - Report the result as it came out, including "the idea is dead". A killed idea is a successful run.
 

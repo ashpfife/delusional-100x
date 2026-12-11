@@ -4,17 +4,19 @@ Default split: 80% artifact / 20% field. Shift toward the field for a design doc
 
 ## Fact sheet
 
-Run `scripts/fact_sheet.sh <repo-path>` from this skill's directory for the baseline numbers, then add what matters for the target:
+Run `bash scripts/fact_sheet.sh <repo-path>` from this skill's directory for the baseline numbers (its test and marker counts are filename and text heuristics; verify any you rely on), then add what matters for the target:
 
 - Size and shape: lines by language, largest files, module count, dependency count.
 - Churn: files changed most often; files that change together.
 - Bug history: `git log -i --grep='fix\|bug\|regress\|revert'`; which files and which kinds of bug recur.
-- Tests: count, runtime, what is not covered, whether they pass right now.
-- Hot path: profile or time the real workload. A guess about where time goes is `[assumed]` until measured.
+- Tests: count, runtime, what is not covered, whether they pass right now. If running them needs dependencies installed, do it in a scratch copy or branch; if they cannot be run, say so.
+- Hot path: profile or time the real workload. A guess about where time goes is `[assumed]` until measured. If no workload is defined, state the one you chose (inputs, request mix, sizes) next to every number, and try more than one: results often flip between workloads.
+- No git history? Use the changelog, the issue tracker, TODO comments and the code itself in place of churn and bug history; derive invariants by reading the code and probing edge cases.
+- Dependencies: direct and installed (transitive) counts.
 - Dead weight: unreferenced files, exports nobody imports, feature flags never flipped, dependencies imported once.
 - Field (the 20%): how the best existing system solves this problem; whether a library, language feature or managed service already does the job.
 
-Scale to size: for a repo under ~2k lines, read all of it. For large repos, measure first and read only what the numbers point at; use subagents to sweep at `deep`.
+Scale to size: for a repo under ~2k lines of its own source, read all of it. For large repos, measure first and read only what the numbers point at; use subagents to sweep at `deep`.
 
 ## Lenses, translated
 
@@ -26,7 +28,7 @@ Scale to size: for a repo under ~2k lines, read all of it. For large repos, meas
 
 ## Bugs to property tests
 
-1. List fix commits (command above). For each, read the diff.
+1. List fix commits (command above). For each, read the diff. With no history, start at step 2 from invariants you find by reading the code, and skip the pre-fix check in step 4.
 2. State the invariant the bug violated as one sentence that is independent of the specific input ("serialise then parse returns the original", "balance never goes negative", "output is sorted and a permutation of input").
 3. Group fixes that share an invariant; recurring invariants are the valuable ones.
 4. Write one property test per invariant with the language's property-testing library (Hypothesis, fast-check, proptest, QuickCheck, jqwik, rapid). Confirm it fails on the pre-fix commit for at least one fix.
@@ -42,7 +44,7 @@ Scale to size: for a repo under ~2k lines, read all of it. For large repos, meas
 
 ## Cheap experiments
 
-Benchmark before and after on a scratch branch; delete the suspect code and run the tests; a 50-line prototype of the new data structure against the real workload; one property test run for 10k cases; count of call sites.
+All on a scratch branch or copy: benchmark before and after; delete the suspect code and run the tests (if there are none, write the one test that would notice first); a 50-line prototype of the new data structure against the real workload; one property test run for 10k cases; count of call sites.
 
 ## Pitfalls
 
