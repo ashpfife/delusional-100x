@@ -12,7 +12,7 @@ Before generating anything, the skill triages the target on three axes and state
 |---|---|
 | **Type** | Which domain playbook to load: codebase, research, product/business, creative, process, or a derive-your-own playbook for everything else. Hybrids load two. |
 | **Split** | How to divide effort between the *artifact* (what you made) and the *field* (what the world already knows around it). |
-| **Depth** | `quick`, `standard` or `deep`, from the target's size, stakes and how much can be checked. You can force one by adding the word to the arguments. |
+| **Depth** | `quick`, `standard` or `deep`, from the target's size, stakes and how much can be checked. Depth scales the research, the number of proposals and the length of the answer. You can force one by adding the word to the arguments. |
 
 The split is the important one. Two examples:
 
@@ -25,7 +25,7 @@ A one-sentence idea in a deep field gets more research than a large artifact in 
 
 1. **Fix the target.** From the arguments, the conversation, or the working directory. It asks at most two questions, and if nobody can answer it states its assumptions and continues.
 2. **Triage.** Type, split, depth.
-3. **Ground.** Builds a fact sheet before any ideas. Every fact is tagged `[measured]`, `[read]`, `[cited]` or `[assumed]`, and no proposal may rest only on assumptions. For code, a bundled script produces the baseline numbers.
+3. **Ground.** Builds a fact sheet before any ideas. Every fact is tagged `[measured]`, `[read]`, `[cited]`, `[derived]` or `[assumed]`, and the fact a proposal's impact estimate depends on may not be an assumption. For code, a bundled script produces the baseline numbers.
 4. **Generate** across five lenses, each translated per domain: 100x the core metric, delete half, rigor at scale, paradigm shift, overlooked directions.
 5. **Attack.** Tries to refute every proposal. Each gets a verdict: survives, wounded, or refuted. Refuted ideas are listed briefly so you can overrule.
 6. **Rank** the top 3-5 by leverage and name a first pick.
@@ -88,7 +88,7 @@ skills/delusional-100x/
     other.md               how to derive a playbook for anything else
     ledger.md              ledger file format
   scripts/fact_sheet.sh    read-only baseline numbers for a codebase
-evals/                     one case per domain, three graders each
+evals/                     one case per domain, six graders each
 scripts/validate.py        structural checks, run in CI
 .claude-plugin/            plugin and marketplace manifests
 ```
@@ -113,7 +113,7 @@ One case only:
 claude plugin eval . --case research-biology --runs 1
 ```
 
-The eval cases cover a biology research plan, a one-line product idea at quick depth, a small code module, a SaaS with funnel numbers, a hiring process, and an essay draft. Each is graded on three things: the triage is right for the target, the proposals are grounded in the target's own facts, and the proposals were attacked and honestly qualified.
+The eval cases cover a biology research plan, a one-line product idea at quick depth, a small code module, a SaaS with funnel numbers, a hiring process, and an essay draft. Each has six single-question graders: the triage names the right kind of target, the response shows the domain insight that case calls for, facts are source-tagged, proposals are specific to the target, proposals were stress-tested with a first pick named, and the response admits what it could not judge.
 
 To add a domain, add `references/<domain>.md` with the same sections as the others, link it from the triage table in `SKILL.md`, and add an eval case.
 

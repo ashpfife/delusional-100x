@@ -15,6 +15,18 @@ Key facts: <3-5 fact-sheet lines worth keeping, with tags>
 | 2026-01-31-3 | Rewrite the scheduler in Rust | paradigm | refuted | rejected | scheduler is 0.3% of runtime |
 ```
 
+The same format serves non-code targets, for example:
+
+```markdown
+## 2026-02-03 - swarm-warning app idea - product-business+research / quick
+
+| id | proposal | lens | verdict | status | note |
+|---|---|---|---|---|---|
+| 2026-02-03-1 | Weekly inspection reminder keyed to local bloom dates, no sensor | delete | survives | proposed | rests on [cited] queen-cell timing; test with 10 beekeepers next season |
+```
+
+For a hybrid, join the two types with `+`, primary first.
+
 Fields:
 
 - `verdict`: `survives`, `wounded`, `refuted` - the outcome of the attack step.

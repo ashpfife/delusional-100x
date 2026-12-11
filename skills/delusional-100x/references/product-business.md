@@ -4,7 +4,7 @@ Default split: 40% artifact / 60% field. The plan is cheap to read; the market d
 
 ## Fact sheet
 
-Artifact:
+Artifact (for an idea with nothing built or sold yet, most of these are empty: say so in one line and put the effort into the field):
 - Who the customer is, the problem, the current alternative they use, and the claimed advantage.
 - Numbers the user actually has: users, revenue, conversion at each funnel step, retention, acquisition cost, margins, sales cycle. Mark anything projected as `[assumed]`.
 - The binding constraint right now: demand, distribution, activation, retention, unit economics, or capacity.
@@ -15,6 +15,7 @@ Field (search for it):
 - Companies that tried this and died, and the stated reasons.
 - Market size built bottom-up (count of buyers x price), not a top-down headline figure.
 - Channel benchmarks for this category; regulatory or platform constraints.
+- Whether the core claim depends on an unsettled technical or scientific question; if so this is a hybrid, and that question comes first.
 - Recent shifts (technology, regulation, cost curves, behaviour) that make "why now" true or false.
 
 ## Lenses, translated
