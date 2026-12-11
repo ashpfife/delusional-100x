@@ -1,0 +1,11 @@
+{
+  "name": "delusional-100x",
+  "owner": { "name": "Asher Pfeifer" },
+  "plugins": [
+    {
+      "name": "delusional-100x",
+      "source": "./",
+      "description": "Radical, evidence-grounded 100x improvement proposals for any codebase, project, or idea."
+    }
+  ]
+}

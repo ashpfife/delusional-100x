@@ -1,0 +1,10 @@
+{
+  "name": "delusional-100x",
+  "version": "2.0.0",
+  "description": "Finds radical, high-leverage \"delusional\" 100x improvements for any codebase, research project, product, piece of writing, process, or raw idea, adapting its plan to the target's type and complexity.",
+  "author": { "name": "Asher Pfeifer" },
+  "homepage": "https://github.com/ashpfife/delusional-100x",
+  "repository": "https://github.com/ashpfife/delusional-100x",
+  "license": "MIT",
+  "keywords": ["brainstorming", "optimization", "research", "strategy", "refactoring"]
+}
