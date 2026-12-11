@@ -27,6 +27,8 @@ The same format serves non-code targets, for example:
 
 For a hybrid, join the two types with `+`, primary first.
 
+When there is no project directory, paste just the heading line and the table at the end of the reply; the file rules below do not apply.
+
 Fields:
 
 - `verdict`: `survives`, `wounded`, `refuted` - the outcome of the attack step.

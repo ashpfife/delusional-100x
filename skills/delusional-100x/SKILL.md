@@ -38,11 +38,15 @@ You are helping the user pursue improvements that sound impossible at first: 100
 
 **Depth** - honour an explicit `quick`, `standard` or `deep` in the arguments. Otherwise choose from size, stakes and how much is checkable:
 
-| Depth | When | Proposals | Field research | Attack | Prove |
+| Depth | When | Proposals (ceiling) | Field research | Attack | Prove |
 |---|---|---|---|---|---|
 | quick | small artifact, low stakes, or user wants a fast take | 3-5 | enough lookups to rule out "already exists" and "already failed" | self-critique | do what takes seconds (a calculation, a lookup); design the rest |
 | standard | default | 6-9 | targeted, cited | self-critique per proposal | run it if safe |
 | deep | large, specialised or high-stakes target | 8-12 | systematic: map the field first | independent subagent per batch, if available | run it; subagents for parallel digs |
+
+When size and field point different ways, the field wins: a one-paragraph plan in a specialised field is at least `standard`, with the effort going to field research. Stakes and field depth set the depth; artifact size only limits how much there is to read.
+
+Proposal counts are ceilings, not quotas. If the honest answer is three real moves, present three; never pad to fill a lens or a range. Without subagents, `deep` uses the same self-critique as `standard`, done more thoroughly.
 
 Depth scales everything, including the output. `quick` uses the short output shape at the end and a partial field map (state of the art and dead ends only), labelled as partial.
 
@@ -66,7 +70,7 @@ Rules:
 
 ## 4. Generate across five lenses
 
-The lenses are universal; each playbook translates them for its domain.
+The lenses are universal; each playbook translates them for its domain. They are prompts for finding ideas, not slots to fill: a lens with nothing real in it stays empty.
 
 1. **100x the core metric** - speed, throughput, sample size, reach, effect size, time-to-result.
 2. **Delete half** - code, steps, features, scope, chapters, experimental arms, assumptions.
@@ -115,7 +119,7 @@ Ranking: top 3-5, first pick named
 Proof step: what was run and its result, or what was designed and what result would decide it
 What I could not judge: who or what would settle it
 Ledger: written to <path>, or the block to paste
-Next: one question, or your default next step
+Next: the user's one decision, put as a question, or your default next step
 ```
 
 Quick (aim for under 50 lines):
