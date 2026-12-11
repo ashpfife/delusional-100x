@@ -85,6 +85,18 @@ try:
 except Exception as e:  # noqa: BLE001
     errors.append(f"marketplace.json: {e}")
 
+# Other tools' manifests agree with the plugin version
+for rel in ("gemini-extension.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
+    try:
+        m = json.loads((ROOT / rel).read_text())
+        check(m.get("name") == "delusional-100x", f"{rel} name mismatch")
+        check(m.get("version") == plugin.get("version"), f"{rel} version differs from .claude-plugin/plugin.json")
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"{rel}: {e}")
+check(f'version: "{plugin.get("version")}"' in SKILL.read_text(encoding="utf-8"),
+      "SKILL.md metadata.version differs from plugin.json")
+check((ROOT / "install.sh").exists(), "install.sh missing")
+
 # Single-file bundle is current
 r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_bundle.py"), "--check"], capture_output=True, text=True)
 check(r.returncode == 0, r.stdout.strip() or r.stderr.strip())

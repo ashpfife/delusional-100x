@@ -21,3 +21,12 @@ jobs:
         run: |
           bash skills/delusional-100x/scripts/fact_sheet.sh . | tee /tmp/fact_sheet.txt
           grep -q '^total lines: [1-9]' /tmp/fact_sheet.txt
+      - name: Agent Skills reference validator
+        run: |
+          pip install -q "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref"
+          skills-ref validate skills/delusional-100x
+      - name: Installer runs
+        run: |
+          HOME="$RUNNER_TEMP/home" bash install.sh --all
+          test -f "$RUNNER_TEMP/home/.agents/skills/delusional-100x/SKILL.md"
+          test -f "$RUNNER_TEMP/home/.claude/skills/delusional-100x/references/research.md"

@@ -1,6 +1,12 @@
 ---
 name: delusional-100x
 description: Finds radical, high-leverage "delusional" 100x improvements for anything a person is building - a codebase, research project, product, business, piece of writing, process, or raw idea - and adapts its plan to the target's type and complexity. Use when the user wants an order-of-magnitude leap rather than incremental polish, e.g. make it 100x faster, delete half of it, make it provably correct, find the overlooked direction, or stress-test an ambitious idea against its field.
+license: MIT
+compatibility: Works in any agent that loads SKILL.md skills. Optional abilities it uses when present - a shell (bash, awk, grep, find, git), web search, file writes, separate agents. Each has a documented fallback.
+metadata:
+  version: "2.1.0"
+  argument-hint: "[target: path, project, or idea] [quick|standard|deep]"
+  homepage: https://github.com/ashpfife/delusional-100x
 ---
 
 # Delusional 100x
