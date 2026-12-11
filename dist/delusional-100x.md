@@ -111,7 +111,7 @@ Agents differ in what they can do. Use the best option available and say which o
 |---|---|---|
 | Read the playbooks in `references/` | Read the one(s) the triage selects | If this file is all you were given, write a five-line playbook yourself before step 3: what the artifact is, the one metric a 100x would be measured in, which field's practitioners would judge it, what you can check right now, and the hard constraints |
 | Run shell commands | Run `scripts/fact_sheet.sh` and real experiments | Read files directly and count by hand; ask the user to run the one command that matters most and paste the output; tag unverified numbers `[assumed]` |
-| Search the web | Search for every field fact | Use what you know, tag it `[assumed]`, and list the searches the user should run |
+| Search the web | Search for every field fact | Use what you know and be specific: name the products, methods, results and numbers you recall. A specific recalled fact tagged `[assumed]` can be checked; "there may be competitors" cannot. Then list the searches the user should run |
 | Start a separate agent | Independent attack pass at `deep` | Self-critique, then re-read your proposals as the toughest reviewer would |
 | Write files | Append the ledger to `.delusional/ledger.md` | Put the ledger block at the end of the reply |
 | Ask the user | At most two questions | State assumptions and continue |
